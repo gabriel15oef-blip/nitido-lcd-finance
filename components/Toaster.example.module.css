@@ -1,0 +1,235 @@
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* The top edge of a phone screen with its hardware camera pill, so the
+   Dynamic Island shape has the pill it joins. */
+.phoneTop {
+  position: relative;
+  padding-bottom: 1rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+/* ---------- iPhone simulator ---------- */
+.simulator {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+/* iPhone 15: 393×852 screen inside a ~12px bezel. */
+.phone {
+  flex: none;
+  padding: 12px;
+  background: #1c1c1e;
+  border-radius: 64px;
+  box-shadow:
+    0 0 0 2px #3a3a3c,
+    0 24px 60px -20px rgba(0, 0, 0, 0.45);
+}
+
+.screen {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  overflow: hidden;
+  border-radius: 52px;
+  background: var(--background);
+  color: var(--foreground);
+  isolation: isolate;
+}
+
+.statusBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 30px 0 46px;
+  font-weight: 600;
+  font-size: 17px;
+  z-index: 1;
+  transition: opacity 200ms ease;
+}
+
+/* Like iOS's own island, ours hides the clock and battery while it is wider than the pill. */
+.statusBarHidden {
+  opacity: 0;
+}
+
+.clock {
+  letter-spacing: -0.01em;
+}
+
+.statusIcons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.islandLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.islandLayer > * {
+  pointer-events: none;
+}
+
+.app {
+  position: absolute;
+  inset: 54px 0 0;
+  padding: 1rem 1.25rem 2.5rem;
+  overflow-y: auto;
+}
+
+.appHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.5rem 0 1rem;
+}
+
+.appTitle {
+  font-family: var(--font-family-heading);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.looks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.look {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.lookImage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  border-radius: 1rem;
+  transition: transform 150ms ease;
+}
+
+.look:active .lookImage {
+  transform: scale(0.97);
+}
+
+.lookName {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.lookTag {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+
+.appHint {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+.homeIndicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 134px;
+  height: 5px;
+  margin-left: -67px;
+  border-radius: 3px;
+  background: var(--foreground);
+  opacity: 0.85;
+  z-index: 2;
+}
+
+.controls {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.controlLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+}
+
+.tips {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.live {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.pill {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 126px;
+  height: 37px;
+  margin-left: -63px;
+  background: #000;
+  border-radius: 20px;
+}

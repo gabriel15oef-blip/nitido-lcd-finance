@@ -1,0 +1,17 @@
+{
+  "name": "Nítido — LCD Finance",
+  "short_name": "Nítido",
+  "description": "Tus finanzas personales, más claras.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111a15",
+  "theme_color": "#18794e",
+  "icons": [
+    {
+      "src": "/_cdn/static/bfe56f3e-c412-45dc-824a-7fa3cb712cf2.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
